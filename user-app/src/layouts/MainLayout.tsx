@@ -1,9 +1,13 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Outlet, Link, useNavigate } from 'react-router-dom';
 import { Navbar } from '../components/Navbar';
 import { Search, Bell, MessageSquare, Heart, Sparkles, LogOut } from 'lucide-react';
 import { useStore, selectIsStudent } from '../store/useStore';
 import { AiDisclaimer } from '../components/AiDisclaimer';
+import { HeaderDropdown } from '../components/HeaderDropdown';
+import { MOCK_MESSAGES, MOCK_NOTIFICATIONS } from '../data/headerInbox';
+
+type HeaderPanel = 'messages' | 'notifications' | null;
 
 export const MainLayout: React.FC = () => {
   const user = useStore((s) => s.user);
@@ -11,6 +15,16 @@ export const MainLayout: React.FC = () => {
   const logout = useStore((s) => s.logout);
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
+  const [openPanel, setOpenPanel] = useState<HeaderPanel>(null);
+  const messagesBtnRef = useRef<HTMLButtonElement>(null);
+  const notificationsBtnRef = useRef<HTMLButtonElement>(null);
+
+  const unreadMessages = MOCK_MESSAGES.filter((m) => m.unread).length;
+  const unreadNotifications = MOCK_NOTIFICATIONS.filter((n) => n.unread).length;
+
+  const togglePanel = (panel: Exclude<HeaderPanel, null>) => {
+    setOpenPanel((current) => (current === panel ? null : panel));
+  };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,16 +67,65 @@ export const MainLayout: React.FC = () => {
 
           {/* Header Action Menu */}
           <div className="flex items-center space-x-4">
-            {/* Chat Icon */}
-            <button className="p-2.5 rounded-full hover:bg-[#1E2040] text-[#A0A4C0] hover:text-white transition-colors duration-300" title="Messages">
-              <MessageSquare className="w-5 h-5" />
-            </button>
+            <div className="relative">
+              <button
+                ref={messagesBtnRef}
+                type="button"
+                onClick={() => togglePanel('messages')}
+                className={`p-2.5 rounded-full transition-colors duration-300 ${
+                  openPanel === 'messages'
+                    ? 'bg-[#1E2040] text-white'
+                    : 'hover:bg-[#1E2040] text-[#A0A4C0] hover:text-white'
+                }`}
+                title="Messages"
+                aria-expanded={openPanel === 'messages'}
+                aria-haspopup="dialog"
+              >
+                <MessageSquare className="w-5 h-5" />
+              </button>
+              {unreadMessages > 0 && openPanel !== 'messages' && (
+                <span className="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-[#4B8BF5] ring-2 ring-[#0D0E1A]" />
+              )}
+              {openPanel === 'messages' && (
+                <HeaderDropdown
+                  title="Messages"
+                  items={MOCK_MESSAGES}
+                  emptyLabel="No messages yet."
+                  onClose={() => setOpenPanel(null)}
+                  anchorRef={messagesBtnRef}
+                />
+              )}
+            </div>
 
-            {/* Notifications Bell */}
-            <button className="p-2.5 rounded-full hover:bg-[#1E2040] text-[#A0A4C0] hover:text-white relative transition-colors duration-300" title="Notifications">
-              <Bell className="w-5 h-5" />
-              <span className="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-[#FF4B91] ring-2 ring-[#0D0E1A]" />
-            </button>
+            <div className="relative">
+              <button
+                ref={notificationsBtnRef}
+                type="button"
+                onClick={() => togglePanel('notifications')}
+                className={`p-2.5 rounded-full transition-colors duration-300 relative ${
+                  openPanel === 'notifications'
+                    ? 'bg-[#1E2040] text-white'
+                    : 'hover:bg-[#1E2040] text-[#A0A4C0] hover:text-white'
+                }`}
+                title="Notifications"
+                aria-expanded={openPanel === 'notifications'}
+                aria-haspopup="dialog"
+              >
+                <Bell className="w-5 h-5" />
+              </button>
+              {unreadNotifications > 0 && openPanel !== 'notifications' && (
+                <span className="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-[#FF4B91] ring-2 ring-[#0D0E1A] pointer-events-none" />
+              )}
+              {openPanel === 'notifications' && (
+                <HeaderDropdown
+                  title="Notifications"
+                  items={MOCK_NOTIFICATIONS}
+                  emptyLabel="No notifications yet."
+                  onClose={() => setOpenPanel(null)}
+                  anchorRef={notificationsBtnRef}
+                />
+              )}
+            </div>
 
             {/* Profile Avatar / Auth */}
             {isStudent && user ? (
