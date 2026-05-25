@@ -1,0 +1,11 @@
+{
+  "name": "learnwithstars-monorepo",
+  "private": true,
+  "scripts": {
+    "dev:user": "npm run dev --prefix user-app",
+    "dev:admin": "npm run dev --prefix admin-app",
+    "build:user": "npm run build --prefix user-app",
+    "build:admin": "npm run build --prefix admin-app",
+    "test:user": "npm test --prefix user-app"
+  }
+}

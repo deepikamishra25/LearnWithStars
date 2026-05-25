@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+@source "../../shared-ui/src";
+
+@theme {
+  --color-darkBg: #0D0E1A;
+  --color-sidebarBg: #12132A;
+  --color-cardBg: #181930;
+  --color-hoverBg: #1E2040;
+  --color-primaryBlue: #4B8BF5;
+  
+  --color-brandOrange: #FF7A00;
+  --color-brandGreen: #00E5A3;
+  --color-brandPink: #FF4B91;
+  --color-brandYellow: #FFD600;
+  
+  --color-textColorMuted: #A0A4C0;
+  
+  --font-sans: 'Poppins', sans-serif;
+  
+  --shadow-card-glow: 0 0 15px rgba(75, 139, 245, 0.25);
+  --shadow-orange-glow: 0 0 15px rgba(255, 122, 0, 0.35);
+  --shadow-green-glow: 0 0 15px rgba(0, 229, 163, 0.25);
+  --shadow-pink-glow: 0 0 15px rgba(255, 75, 145, 0.35);
+  --shadow-yellow-glow: 0 0 15px rgba(255, 214, 0, 0.25);
+  --shadow-gold-glow: 0 8px 32px 0 rgba(245, 158, 11, 0.2);
+  --shadow-glass-glow: 0 8px 32px 0 rgba(168, 85, 247, 0.15);
+
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-shake: shake 0.4s ease-in-out;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-darkBg text-[#e2e8f0] antialiased min-h-screen overflow-x-hidden selection:bg-primaryBlue/30 selection:text-white;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0E1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2040;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(75, 139, 245, 0.5);
+}
+
+/* ─── Glass panel styles ─── */
+.glass-panel {
+  background: rgba(24, 25, 48, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-panel-glow {
+  background: rgba(24, 25, 48, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px 0 rgba(168, 85, 247, 0.08);
+}
+
+/* ─── Background glow blobs ─── */
+.bg-glow-blob {
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+.bg-blob-purple {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.4) 0%, transparent 70%);
+}
+
+.bg-blob-amber {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.4) 0%, transparent 70%);
+}
+
+/* ─── Text gradient utility ─── */
+.text-gradient-gold-purple {
+  background: linear-gradient(to right, #FF7A00, #FF4B91, #4B8BF5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Video container ─── */
+.video-container {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+
+.video-container video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Scrollbar-none utility ─── */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Custom Tailwind v4 utilities ─── */
+@utility text-muted-brand {
+  color: #A0A4C0;
+}
+
+@utility hero-heading-gradient {
+  background-image: linear-gradient(to right, #FF7A00, #FF4B91, #4B8BF5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  font-size: 52px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+@utility section-header-custom {
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@utility orange-sparkle-icon {
+  color: #FF7A00;
+  display: inline-block;
+  filter: drop-shadow(0 0 8px rgba(255, 122, 0, 0.5));
+}
+
+@utility card-custom {
+  @apply bg-cardBg border border-zinc-800/40 rounded-2xl p-6 transition-all duration-300 hover:border-primaryBlue/45 hover:bg-hoverBg hover:shadow-card-glow;
+}
+
+@utility card-custom-glow-orange {
+  @apply bg-cardBg border border-zinc-800/40 rounded-2xl p-6 transition-all duration-300 hover:border-brandOrange/45 hover:bg-hoverBg hover:shadow-orange-glow;
+}
+
+@utility card-custom-glow-green {
+  @apply bg-cardBg border border-zinc-800/40 rounded-2xl p-6 transition-all duration-300 hover:border-brandGreen/45 hover:bg-hoverBg hover:shadow-green-glow;
+}
+
+@utility card-custom-glow-pink {
+  @apply bg-cardBg border border-zinc-800/40 rounded-2xl p-6 transition-all duration-300 hover:border-brandPink/45 hover:bg-hoverBg hover:shadow-pink-glow;
+}
+
+@utility card-custom-glow-yellow {
+  @apply bg-cardBg border border-zinc-800/40 rounded-2xl p-6 transition-all duration-300 hover:border-brandYellow/45 hover:bg-hoverBg hover:shadow-yellow-glow;
+}

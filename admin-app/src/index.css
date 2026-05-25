@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@source "../../shared-ui/src";
+
+@theme {
+  --font-sans: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: #0d0e1a;
+  color: #e2e8f0;
+}
