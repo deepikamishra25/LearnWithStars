@@ -89,3 +89,9 @@ export const AdminCelebritiesPage: React.FC = () => {
       {modalTeacher !== null && (
         <CelebrityModal
           teacher={modalTeacher}
+          onClose={() => setModalTeacher(null)}
+        />
+      )}
+    </div>
+  );
+};

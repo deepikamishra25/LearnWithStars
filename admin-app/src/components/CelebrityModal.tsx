@@ -125,4 +125,24 @@ export const CelebrityModal: React.FC<CelebrityModalProps> = ({ teacher, onClose
           min={0}
           max={5}
           value={rating}
-          onChange={(e) => setRating(Number(e.t
+          onChange={(e) => setRating(Number(e.target.value))}
+          className="w-full px-3 py-2 rounded-lg bg-[#0D0E1A] border border-zinc-700 text-white text-sm"
+        />
+        <input
+          type="text"
+          placeholder="Accent color (hex)"
+          value={accentColor}
+          onChange={(e) => setAccentColor(e.target.value)}
+          className="w-full px-3 py-2 rounded-lg bg-[#0D0E1A] border border-zinc-700 text-white text-sm"
+        />
+        <button
+          type="submit"
+          disabled={!valid}
+          className="w-full py-2.5 rounded-xl font-semibold text-white bg-[#FF7A00] disabled:opacity-40"
+        >
+          {isEdit ? 'Save' : 'Create'}
+        </button>
+      </form>
+    </ModalShell>
+  );
+};

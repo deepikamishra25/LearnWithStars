@@ -9,7 +9,6 @@ import {
 } from '../data/mockData';
 import type { UserRole } from '../auth/types';
 import {
-  SEED_STUDENT_ACCOUNTS,
   findStudentAccount,
   emailTaken,
   isAdminEmail,

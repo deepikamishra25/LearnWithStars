@@ -51,4 +51,7 @@ export const InstructorAvatar: React.FC<InstructorAvatarProps> = ({
       }}
       aria-hidden
     >
-      <Icon className="text-current" strokeWidth={2.25} 
+      <Icon className="text-current" strokeWidth={2.25} />
+    </div>
+  );
+};

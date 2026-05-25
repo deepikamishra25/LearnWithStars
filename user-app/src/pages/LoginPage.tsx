@@ -109,4 +109,13 @@ export const LoginPage: React.FC = () => {
             Don&apos;t have an account?{' '}
             <Link
               to="/signup"
-              className="text-amber-400 hover:text-amber-300 font-semibold transiti
+              className="text-amber-400 hover:text-amber-300 font-semibold transition-colors"
+            >
+              Sign Up
+            </Link>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
